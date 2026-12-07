@@ -1,6 +1,6 @@
 import { div, Background } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { agents, spaces, shared, setShared, run } from "herdr";
+import { agents, spaces, shared, setShared, run, props } from "herdr";
 import { C, mincho, MONO, line, motion, fill, cut, unzoom } from "./eva.js";
 import { machine, formatBytes, countdown } from "./machine.js";
 import { updateLabel } from "./update.js";
@@ -131,7 +131,9 @@ export function commandDeck(view) {
   const blocked = list.filter(a => a.status === "blocked").length;
   const standby = list.filter(a => a.status !== "working" && a.status !== "blocked").length;
   const current = spaces().find(s => s.active);
-  const version = updateLabel();
+  // Updates off in this block's props (the default in this fork) means the strip stays the
+  // plain installed version, with no arrow to the upstream releases page.
+  const version = updateLabel(props()?.updates !== false);
   return v_flex().id("command-deck").size_full().bg("#0f0a189e").overflow_hidden().border_b(2).border_color(C.purple)
     .on_size_change((size, cx) => {
       const width = unzoom(size.width);

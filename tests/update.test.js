@@ -6,6 +6,7 @@ import {
   DAY,
   updateNotice,
   versionLabel,
+  updateLabel,
 } from "../mods/eva-chrome/update.js";
 import { VERSION } from "../mods/eva-chrome/version.js";
 
@@ -90,6 +91,12 @@ describe("versionLabel", () => {
 
   it("本機比 GitHub 新（還沒發 release）時不算", () => {
     expect(versionLabel("0.12.0", "0.11.0").newer).toBe(false);
+  });
+});
+
+describe("updateLabel", () => {
+  it("更新檢查關掉時只給目前版本，不看（也不碰）localStorage", () => {
+    expect(updateLabel(false)).toEqual({ text: `v${VERSION}`, newer: false });
   });
 });
 

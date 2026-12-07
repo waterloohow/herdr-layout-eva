@@ -60,8 +60,10 @@ const load = (key) => {
 const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 
 // Read on every render: the last checked release survives restarts in localStorage.
-export const updateLabel = () =>
-  versionLabel(VERSION, load("eva.update.latest"));
+// With updates off there is no label to offer: a release stored by an earlier check must
+// not keep drawing the arrow (and its click through to the upstream releases page).
+export const updateLabel = (enabled = true) =>
+  versionLabel(VERSION, enabled ? load("eva.update.latest") : null);
 
 async function check() {
   if (!due(load("eva.update.checkedAt"), Date.now())) return;

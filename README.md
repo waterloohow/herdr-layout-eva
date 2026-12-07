@@ -86,7 +86,7 @@ On Windows, `eva-agents` does this instead, every 20 seconds, in one `powershell
 
 For 機体状態 HOST, the command deck runs `pmset`, `memory_pressure`, `sysctl`, `ps`, `route`, `netstat` and `ioreg` every 5 seconds, in one shell call. It reads only totals: CPU percent, memory pressure, interface byte counters, thermal throttling, battery state and charging power. On Windows it runs one `powershell` (`host.ps1`) every 8 seconds instead, which calls Win32 functions through a small C# class compiled with `Add-Type` (no WMI) and reads only totals: CPU times, memory, interface byte counters, battery state and the CPU's speed limit.
 
-The only network call is the update check: once a day `eva-chrome` asks `api.github.com` for this repo's latest release, sending nothing but a generic `herdr-layout-eva` user agent. To turn it off, add `"updates": false` to the command deck block's props in `~/.config/herdr-app/layouts/eva.json` (the block with `"command": true`). Nothing else reaches the network.
+The only network call is the update check: once a day `eva-chrome` asks `api.github.com` for this repo's latest release, sending nothing but a generic `herdr-layout-eva` user agent. It is off in this fork: `layouts/eva.json` sets `"updates": false` on the command deck block (the one with `"command": true`), which skips the check and keeps the version strip at the plain installed version. Set it back to `true` (in `~/.config/herdr-app/layouts/eva.json`) to restore the daily check and the arrow to upstream's releases page. Nothing else reaches the network.
 
 ## Known limits
 
